@@ -1,0 +1,25 @@
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Archivos compilados de Java
+*.class
+build/
+out/
+target/
+
+# Configuración local de los IDE
+.idea/
+.vscode/
+*.iml
+
+# Variables locales y archivos del sistema
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

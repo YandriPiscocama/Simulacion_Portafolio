@@ -1,0 +1,127 @@
+APE8 v2 — pruebas realizadas en Linux
+Python 3.13.5, Pandas 2.2.3, NumPy 2.3.5, Matplotlib 3.10.8, Rich 15.0.0
+javac 21.0.12.1
+
+Modo normal y detallado: correctos. Cuatro pruebas unitarias; comparación exacta de U y equivalencia de X; CSV matemáticos originales idénticos byte a byte; tres gráficas generadas. No se probó PowerShell ni Pandas 3.x en este entorno.
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                              SIMULACIÓN · APE8                               │
+│                        Método de Transformada Inversa                        │
+│                            Yandri A. Piscocama J.                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  Muestras: 10 000   Semilla: 42   λ: 0.5 | 1.0 | 2.0
+  Distribución uniforme y exponencial · Python / Java
+
+────────────────────────── Ejecución y comprobaciones ──────────────────────────
+  ✓ Pruebas unitarias
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+  ✓ Compilación de Java
+  ✓ Generación de variables en Python
+PYTHON | N=10000 | semilla=42
+Primeros 10 valores exponenciales (lambda=0.5):
+0.581628 0.184505 1.722096 0.503483 0.942121 0.051998 1.185812 0.252170 4.139992
+10.455448
+Cantidad generada por distribucion: 10000
+uniforme : media=0.50403040 (teorica 0.50000000), varianza=0.08449864 (teorica 
+0.08333333), errores=0.8061% / 1.3984%
+exponencial 0.5: media=2.03537870 (teorica 2.00000000), varianza=4.14149239 
+(teorica 4.00000000), errores=1.7689% / 3.5373%
+exponencial 1.0: media=1.01768935 (teorica 1.00000000), varianza=1.03537310 
+(teorica 1.00000000), errores=1.7689% / 3.5373%
+exponencial 2.0: media=0.50884467 (teorica 0.50000000), varianza=0.25884327 
+(teorica 0.25000000), errores=1.7689% / 3.5373%
+  ✓ Generación de variables en Java
+JAVA | N=10000 | semilla=42
+Primeros 10 valores exponenciales (lambda=0.5):
+0.581628 0.184505 1.722096 0.503483 0.942121 0.051998 1.185812 0.252170 4.139992
+10.455448 
+Cantidad generada por distribucion: 10000
+uniforme : media=0.50403040 (teorica 0.50000000), varianza=0.08449864 (teorica 
+0.08333333), errores=0.8061% / 1.3984%
+exponencial 0.5: media=2.03537870 (teorica 2.00000000), varianza=4.14149239 
+(teorica 4.00000000), errores=1.7689% / 3.5373%
+exponencial 1.0: media=1.01768935 (teorica 1.00000000), varianza=1.03537310 
+(teorica 1.00000000), errores=1.7689% / 3.5373%
+exponencial 2.0: media=0.50884467 (teorica 0.50000000), varianza=0.25884327 
+(teorica 0.25000000), errores=1.7689% / 3.5373%
+  ✓ Validación cruzada de resultados
+
+VALIDACION CORRECTA: 10000 uniformes identicos; 30000 exponenciales 
+equivalentes.
+ lambda  media_teorica  media_experimental  varianza_teorica  
+varianza_experimental
+    0.5            2.0            2.035379              4.00               
+4.141492
+    1.0            1.0            1.017689              1.00               
+1.035373
+    2.0            0.5            0.508845              0.25               
+0.258843
+  ✓ Generación de tres gráficas
+Tres graficas generadas en graficas/
+
+────────────────────────── Resultados experimentales ───────────────────────────
+
+                        1. Distribución uniforme U(0,1)                         
+                 ╭──────────┬──────────┬──────────┬──────────╮                  
+                 │ Medida   │  Teórico │   Python │     Java │                  
+                 ├──────────┼──────────┼──────────┼──────────┤                  
+                 │ Media    │ 0.500000 │ 0.504030 │ 0.504030 │                  
+                 │ Varianza │ 0.083333 │ 0.084499 │ 0.084499 │                  
+                 ╰──────────┴──────────┴──────────┴──────────╯                  
+
+                     2a. PYTHON — Distribución exponencial                      
+        ╭─────┬───────────────┬────────────┬──────────────┬───────────╮         
+        │ λ   │ Media teórica │ Media exp. │ Var. teórica │ Var. exp. │         
+        ├─────┼───────────────┼────────────┼──────────────┼───────────┤         
+        │ 0.5 │          2.00 │   2.035379 │         4.00 │  4.141492 │         
+        │ 1.0 │          1.00 │   1.017689 │         1.00 │  1.035373 │         
+        │ 2.0 │          0.50 │   0.508845 │         0.25 │  0.258843 │         
+        ╰─────┴───────────────┴────────────┴──────────────┴───────────╯         
+
+                      2b. JAVA — Distribución exponencial                       
+        ╭─────┬───────────────┬────────────┬──────────────┬───────────╮         
+        │ λ   │ Media teórica │ Media exp. │ Var. teórica │ Var. exp. │         
+        ├─────┼───────────────┼────────────┼──────────────┼───────────┤         
+        │ 0.5 │          2.00 │   2.035379 │         4.00 │  4.141492 │         
+        │ 1.0 │          1.00 │   1.017689 │         1.00 │  1.035373 │         
+        │ 2.0 │          0.50 │   0.508845 │         0.25 │  0.258843 │         
+        ╰─────┴───────────────┴────────────┴──────────────┴───────────╯         
+
+                    3. Errores porcentuales · Python y Java                     
+              ╭───────────────────┬─────────────┬────────────────╮              
+              │ Distribución      │ Error media │ Error varianza │              
+              ├───────────────────┼─────────────┼────────────────┤              
+              │ Uniforme          │    0.8061 % │       1.3984 % │              
+              │ Exponencial λ=0.5 │    1.7689 % │       3.5373 % │              
+              │ Exponencial λ=1.0 │    1.7689 % │       3.5373 % │              
+              │ Exponencial λ=2.0 │    1.7689 % │       3.5373 % │              
+              ╰───────────────────┴─────────────┴────────────────╯              
+
+                4. Primeros 10 valores exponenciales (λ = 0.5)                  
+          ╭─────┬──────────┬──────────┬─────┬───────────┬───────────╮           
+          │ N.º │   Python │     Java │ N.º │    Python │      Java │           
+          ├─────┼──────────┼──────────┼─────┼───────────┼───────────┤           
+          │ 1   │ 0.581628 │ 0.581628 │   6 │  0.051998 │  0.051998 │           
+          │ 2   │ 0.184505 │ 0.184505 │   7 │  1.185812 │  1.185812 │           
+          │ 3   │ 1.722096 │ 1.722096 │   8 │  0.252170 │  0.252170 │           
+          │ 4   │ 0.503483 │ 0.503483 │   9 │  4.139992 │  4.139992 │           
+          │ 5   │ 0.942121 │ 0.942121 │  10 │ 10.455448 │ 10.455448 │           
+          ╰─────┴──────────┴──────────┴─────┴───────────┴───────────╯           
+
+╭────────────────────────── Validación y evidencias ───────────────────────────╮
+│                                                                              │
+│  ✓ 10 000 uniformes idénticas                                                │
+│  ✓ 30 000 exponenciales equivalentes (rtol = atol = 1e-12)                   │
+│  ✓ Estadísticas verificadas en Python y Java                                 │
+│  ✓ CSV exportados en resultados/                                             │
+│  ✓ Tres gráficas en graficas/                                                │
+│                                                                              │
+│  APE8 COMPLETADO CORRECTAMENTE                                               │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
