@@ -1,0 +1,10 @@
+modelo,n,max_diferencia_x,max_diferencia_u,max_diferencia_probabilidad,decisiones_distintas,estados_identicos
+principal,1000,0,0,0,0,True
+principal,5000,0,0,0,0,True
+principal,10000,0,0,0,0,True
+complementario,1000,0,0,0,0,True
+complementario,5000,0,0,0,0,True
+complementario,10000,0,0,0,0,True
+propuesta_mejorada,1000,0,0,0,0,True
+propuesta_mejorada,5000,0,0,0,0,True
+propuesta_mejorada,10000,0,0,0,0,True

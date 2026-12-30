@@ -1,0 +1,20 @@
+APE 9 — Verificación de ejecución
+Entorno de pruebas: Linux, Python 3.12.16, Java 21.0.13.1.
+Dependencias ya disponibles; compilador JDK invocado mediante un lanzador
+temporal de prueba que no forma parte del proyecto.
+Windows: instrucciones incluidas en README; ejecución no comprobada en Windows.
+
+Semilla: 42.
+Pruebas unitarias Python: 8 correctas.
+Pruebas Java: 6 grupos de comprobaciones correctos.
+Compilación Java: correcta.
+Modelos: 3; tamaños: 1000, 5000 y 10000 candidatos.
+Validación cruzada: 9 escenarios, 48000 registros por lenguaje.
+Decisiones diferentes: 0.
+Tolerancia numérica de validación: 1e-12.
+Reproducibilidad: 21 CSV idénticos byte a byte tras regenerarlos.
+Gráficas: 4 PNG generadas.
+
+Resultado de la ejecución: código de salida 0.
+Para reproducir la validación, ejecutar ejecutar_experimentos.py
+según las instrucciones del README.

@@ -1,0 +1,4 @@
+n,aceptados,rechazados,eficiencia_pct,eficiencia_teorica_pct,error_absoluto_pp
+1000,522,478,52.2,50,2.2
+5000,2580,2420,51.6,50,1.6
+10000,5088,4912,50.88,50,0.88
